@@ -39,6 +39,6 @@ Dalam praktik bisnis, NLP digunakan untuk otomatisasi layanan pelanggan (chatbot
 
 <img width="315" height="253" alt="image" src="https://github.com/user-attachments/assets/55fc0273-99db-4f39-88d7-bdcc4cbb53f5" />
 
-**3. Word Cloud per Kelas**
+**3. Sample teks mentah**
 
 <img width="935" height="465" alt="image" src="https://github.com/user-attachments/assets/9165a8f1-ada3-4497-87b0-69c81d80d92d" />
