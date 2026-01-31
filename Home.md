@@ -64,16 +64,18 @@ Teks mentah mengandung noise yang mengganggu model:
 ### 💻 Contoh
 ```python
 import re
+import nltk
 from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
 
-# Inisialisasi stopwords bahasa Inggris
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
 stop_words = set(stopwords.words('english'))
+lemmatizer = WordNetLemmatizer()
 
 def preprocess_text(text):
-    """
-    Pipeline preprocessing lengkap untuk teks ulasan.
-    Output: string teks yang sudah dibersihkan
-    """
     # Validasi input
     if not isinstance(text, str) or len(text.strip()) == 0:
         return ""
@@ -93,11 +95,15 @@ def preprocess_text(text):
     # 5. Stopword removal
     tokens = [word for word in tokens if word not in stop_words and len(word) > 2]
 
-    # 6. Gabungkan kembali token
-    return ' '.join(tokens)
+    # 6. Lemmatization 
+    tokens = [lemmatizer.lemmatize(word) for word in tokens]
 
-# Terapkan preprocessing ke dataset
+    # # 7. Gabungkan kembali
+    # return ' '.join(tokens)
+
+# Terapkan ke dataset
 df['clean_text'] = df['review'].apply(preprocess_text)
+
 ```
 
 ## Tahap 3: Text Representation — Mengubah Teks Menjadi Angka
@@ -105,12 +111,12 @@ df['clean_text'] = df['review'].apply(preprocess_text)
 Model machine learning (termasuk KNN, Logistic Regression, dll) hanya bisa memproses angka. Teks harus dikonversi menjadi vektor numerik.
 
 ### 🔍 Perbandingan Metode Representasi
-| Metode                               | Cara Kerja                          | Kelebihan                              | Kekurangan                               | Cocok untuk                          |
-|-------------------------------------|------------------------------------|----------------------------------------|------------------------------------------|-------------------------------------|
-| Bag of Words (BoW)                  | Hitung frekuensi kemunculan kata    | Sederhana, cepat                       | Sensitif panjang dokumen, tanpa bobot    | Dataset kecil, baseline cepat        |
-| TF-IDF                              | Bobot kata berdasarkan keunikan     | Menekankan kata informatif             | Mengabaikan urutan kata                  | ✅ Direkomendasikan untuk pemula     |
-| Word Embeddings (Word2Vec/GloVe)    | Vektor dense berbasis konteks       | Menangkap makna semantik               | Perlu data besar untuk training          | Dataset >50k sampel                  |
-| Transformer Embeddings (BERT)       | Contextual embeddings               | Akurasi sangat tinggi                  | Komputasi berat, kompleks                | Tidak untuk kompetisi waktu terbatas |
+| Metode                               | Cara Kerja                          | Kelebihan                              | Kekurangan                               
+|-------------------------------------|------------------------------------|----------------------------------------|------------------------------------------|
+| Bag of Words (BoW)                  | Hitung frekuensi kemunculan kata    | Sederhana, cepat                       | Sensitif panjang dokumen, tanpa bobot    |
+| TF-IDF                              | Bobot kata berdasarkan keunikan     | Menekankan kata informatif             | Mengabaikan urutan kata                  |
+| Word Embeddings (Word2Vec/GloVe)    | Vektor dense berbasis konteks       | Menangkap makna semantik               | Perlu data besar untuk training          | 
+| Transformer Embeddings (BERT)       | Contextual embeddings               | Akurasi sangat tinggi                  | Komputasi berat, kompleks                |
 
 ## Tahap 4: Model Klasifikasi untuk Teks — Pilihan & Perbandingan
 
